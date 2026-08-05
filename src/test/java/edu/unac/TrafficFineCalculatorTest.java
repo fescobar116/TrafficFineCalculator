@@ -21,4 +21,12 @@ class TrafficFineCalculatorTest {
 
         Assertions.assertEquals(13.95 * UVB_VALUE * 0.75, result, DELTA);
     }
+
+    @Test
+    void shouldApply50PercentDiscountWhenLessThan5Day(){
+        double result = TrafficFineCalculator.calculateAmountToPay(
+                "A", 5, true);
+
+        Assertions.assertEquals(13.95 * UVB_VALUE * 0.5, result, DELTA);
+    }
 }
