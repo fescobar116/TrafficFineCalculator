@@ -9,7 +9,18 @@ public class TrafficFineCalculator {
 
     public static double calculateAmountToPay(String category, int payDays, boolean courseMade){
         getCategories();
-        return 0;
+
+        TrafficFineCategory trafficFineCategory = categoryUVBMap.get(category);
+
+        double discount = 0;
+        if (courseMade && trafficFineCategory.isDiscountAvailable()){
+            if (payDays <= 20)
+                discount = 0.25;
+            if (payDays <= 5)
+                discount = 0.5;
+        }
+
+        return trafficFineCategory.getUVBBase() * UVB_VALUE * (1 - discount);
     }
 
     private static void getCategories(){
